@@ -58,6 +58,7 @@ local function openIdentificationMenu(closestCityhall)
             end
         }
     end
+
     lib.registerContext({
         id = 'cityhall_identity_menu',
         title = locale('info.identity'),
@@ -69,6 +70,7 @@ local function openIdentificationMenu(closestCityhall)
         end,
         options = identityOptions
     })
+
     lib.showContext('cityhall_identity_menu')
 end
 
@@ -85,6 +87,7 @@ local function openEmploymentMenu()
             end
         }
     end
+
     lib.registerContext({
         id = 'cityhall_employment_menu',
         title = locale('info.employment'),
@@ -96,6 +99,7 @@ local function openEmploymentMenu()
         end,
         options = jobOptions
     })
+
     lib.showContext('cityhall_employment_menu')
 end
 
@@ -129,6 +133,7 @@ local function openCityhallMenu()
         end,
         options = options
     })
+
     lib.showContext('cityhall_menu')
     if not config.useTarget then return end
     inRangeCityhall = false
@@ -164,7 +169,7 @@ local function initBlips()
         local cityhall = sharedConfig.cityhalls[i]
 
         if cityhall.showBlip and cityhall.blip then
-            blips[#blips + 1] = createBlip({blip = cityhall.blip, coords = cityhall.coords})
+            blips[#blips + 1] = createBlip({ blip = cityhall.blip, coords = cityhall.coords })
         end
     end
 end
@@ -185,17 +190,19 @@ local function spawnPeds()
         TaskStartScenarioInPlace(ped, current.scenario, 0, true)
         current.pedHandle = ped
         if config.useTarget then
-            exports.ox_target:addLocalEntity(ped, {{
-                name = 'open_cityhall' .. i,
-                icon = 'fa-solid fa-city',
-                label = locale('info.target_open_cityhall'),
-                distance = 1.5,
-                debug = true,
-                onSelect = function()
-                    inRangeCityhall = true
-                    openCityhallMenu()
-                end
-            }})
+            exports.ox_target:addLocalEntity(ped, {
+                {
+                    name = 'open_cityhall' .. i,
+                    icon = 'fa-solid fa-city',
+                    label = locale('info.target_open_cityhall'),
+                    distance = 3.0,
+                    debug = true,
+                    onSelect = function()
+                        inRangeCityhall = true
+                        openCityhallMenu()
+                    end
+                }
+            })
         else
             local options = current.zoneOptions
             if options then
